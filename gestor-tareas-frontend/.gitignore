@@ -1,0 +1,11 @@
+# Angular cache
+.angular/
+
+# Compiled output
+dist/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env

@@ -1,0 +1,120 @@
+<div
+  class="task-form__backdrop"
+  [class.task-form__backdrop--visible]="visible"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="titleLabel"
+  (click)="onBackdropClick($event)"
+>
+  <div class="task-form__card" [class.task-form__card--visible]="visible">
+
+    <!-- Cabecera -->
+    <header class="task-form__header">
+      <h2 class="task-form__title">{{ titleLabel }}</h2>
+      <button
+        class="task-form__close"
+        type="button"
+        aria-label="Cerrar formulario"
+        (click)="onCancel()"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Formulario -->
+    <form
+      class="task-form__form"
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      novalidate
+    >
+      <!-- Banner de error del servidor -->
+      <div class="task-form__server-error" *ngIf="serverError" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>{{ serverError }}</span>
+      </div>
+      <!-- Campo: Título -->
+      <div class="task-form__field" [class.task-form__field--error]="fieldInvalid('title')">
+        <label class="task-form__label" for="title">
+          Título <span class="task-form__required" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="title"
+          class="task-form__input"
+          type="text"
+          formControlName="title"
+          placeholder="Ej: Revisar documentación"
+          autocomplete="off"
+        />
+        <span class="task-form__error" *ngIf="fieldError('title', 'required')" role="alert">
+          El título es obligatorio.
+        </span>
+      </div>
+
+      <!-- Campo: Descripción -->
+      <div class="task-form__field" [class.task-form__field--error]="fieldInvalid('description')">
+        <label class="task-form__label" for="description">
+          Descripción
+        </label>
+        <textarea
+          id="description"
+          class="task-form__textarea"
+          formControlName="description"
+          placeholder="Describe la tarea (opcional)…"
+          rows="4"
+        ></textarea>
+        <span class="task-form__error" *ngIf="fieldError('description', 'maxlength')" role="alert">
+          La descripción no puede superar 500 caracteres.
+        </span>
+        <span class="task-form__char-count">
+          {{ form.get('description')?.value?.length || 0 }} caracteres
+        </span>
+      </div>
+
+      <!-- Campo: Estado -->
+      <div class="task-form__field" [class.task-form__field--error]="fieldInvalid('status')">
+        <label class="task-form__label" for="status">
+          Estado <span class="task-form__required" aria-hidden="true">*</span>
+        </label>
+        <select
+          id="status"
+          class="task-form__select"
+          formControlName="status"
+        >
+          <option *ngFor="let opt of statusOptions" [value]="opt.value">
+            {{ opt.label }}
+          </option>
+        </select>
+        <span class="task-form__error" *ngIf="fieldError('status', 'required')" role="alert">
+          El estado es obligatorio.
+        </span>
+      </div>
+
+      <!-- Acciones -->
+      <footer class="task-form__actions">
+        <button
+          type="button"
+          class="task-form__btn task-form__btn--cancel"
+          (click)="onCancel()"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="task-form__btn task-form__btn--submit"
+          [disabled]="form.invalid || isLoading"
+        >
+          <span *ngIf="isLoading" class="task-form__spinner" aria-hidden="true"></span>
+          {{ submitLabel }}
+        </button>
+      </footer>
+    </form>
+  </div>
+</div>

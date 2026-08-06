@@ -1,0 +1,83 @@
+/* ==========================================================================
+   toast — BEM
+   ========================================================================== */
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.4rem 1.8rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  min-width: 30rem;
+  max-width: 44rem;
+  pointer-events: all;
+  transform: translateX(110%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.toast--visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Tipos */
+.toast--success {
+  background: #f0fdf4;
+  border-color: var(--color-success);
+  color: #065f46;
+}
+
+.toast--error {
+  background: #fef2f2;
+  border-color: var(--color-danger);
+  color: #991b1b;
+}
+
+.toast--warning {
+  background: #fffbeb;
+  border-color: var(--color-warning);
+  color: #92400e;
+}
+
+.toast--info {
+  background: #eff6ff;
+  border-color: var(--color-accent);
+  color: #1e40af;
+}
+
+/* Ícono */
+.toast__icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  flex-shrink: 0;
+}
+
+/* Mensaje */
+.toast__message {
+  flex: 1;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Botón cerrar */
+.toast__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 0.4rem;
+  color: inherit;
+  opacity: 0.6;
+  transition: opacity var(--transition);
+}
+
+.toast__close:hover {
+  opacity: 1;
+}
