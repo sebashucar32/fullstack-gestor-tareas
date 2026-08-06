@@ -1,0 +1,39 @@
+{
+  "name": "gestor-tareas-backend",
+  "version": "1.0.0",
+  "description": "API REST para gestión de tareas con arquitectura hexagonal",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/__tests__/**/*.test.js"],
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js",
+      "!src/config/**"
+    ]
+  },
+  "engines": {
+    "node": ">=22.21.0"
+  },
+  "keywords": [
+    "tasks",
+    "express",
+    "api",
+    "hexagonal"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
